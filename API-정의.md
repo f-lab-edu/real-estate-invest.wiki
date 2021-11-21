@@ -39,14 +39,16 @@
 - 도로명 주소로 검색
 - 시, 구 단위로 검색(?)
 
-### C. 관심 비교군 그룹 생성 ->comparing_group (post)
+### C. 관심 비교군 그룹 생성
+DB Table : comparing_group
 
 **인증 유무** : 필요
 
 - 아파트 등록 절차와는 분리하여 그룹만 생성
 - DB 설계 필요 : 사용자 ID 그룹 고유ID.. 그룹명 등.... 사용자ID와 그룹고유ID를 복합키(primary key)로 설정하면 조회시 빠를 것 같음
 
-### D. 비교군 그룹에 아파트 등록 ->comparing_group_detail (post)
+### D. 비교군 그룹에 아파트 등록
+DB Table : comparing_group_detail
 
 **인증 유무** : 필요
 
