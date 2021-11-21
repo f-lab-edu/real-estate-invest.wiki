@@ -1,14 +1,14 @@
 ## 단위 기능
 ### A. 엑셀 데이터를 읽어서 DB에 저장
-#### 필요성
+**필요성**
 - 공공데이터포털 API는 하루 1000건의 호출 제약이 있으므로 국토교통부에서 제공하는 연단위 데이터를 이용해 초기 데이터 생성
 
-#### 실거래가 정보와 아파트 정보 테이블 분리 저장
+**실거래가 정보와 아파트 정보 테이블 분리 저장**
 - 서울 실거래가 정보는 2020.11.10 ~ 2020.11.09 기준 53272건.
 - 정보를 그대로 저장하기엔 중복된느 데이터들과 용량이 너무 큼
 - 중복되는 아파트 정보를 테이블로 따로 분리. -> apartment, apartment_prices
 
-#### 구현 내용
+**구현 내용**
 - 패키지 경로:src/main/java/kancho/realestate/utils
 - 프로그램 설명
   - 메인 클래스 : StorePricesMain.java
@@ -25,7 +25,7 @@
 - 쿼리 속도를 위해 index 생성
   - index idx_unique_apartment (regional_code,dong,jibun,apartment_name)
 
-#### 주의점
+**주의점**
 - jar로 실행할때 엑셀파일은 실행대상 jar 파일과 동일 레벨에 있는 realestate-prices 디렉토리 하위로 넣는다.
 - StorePricesMain를 main class로 지정하여 comparingprices와는 별도의 jar를 생성해야한다.
 - jar 실행시 설정 파일명을 넘겨주어야 한다. --spring.config.name=application
@@ -59,7 +59,7 @@
 - 아파트 고유ID, 조회기간 등으로 요청
 
 ### G. 급상승 부동산 조회 API 구현
-#### 기능 정의
+**기능 정의**
 전년도 대비 금액 상승률(예:20%)이 가장 많이 오른 부동산, 전년도 대비 금액(예:10억원)이 가장 많이 오른 부동산 조회
 - 구현 클래스 : SoaringPricesController, SoaringPricesService
 - 테스트 클래스 : SoaringPricesControllerTest, SoaringPricesServiceTest
