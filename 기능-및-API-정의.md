@@ -84,6 +84,12 @@ DB Table : comparing_group_detail
 - 서비스 url
   - 금액 상승률이 가장 높은 부동산 정보 조회 : http://slb-8917521.ncloudslb.com/soaring-prices/percent
   - 금액이 가장 많이 오른 부동산 정보 조회: http://slb-8917521.ncloudslb.com/soaring-prices/won
+
+### H. 급상승 부동산 데이터 생성 기능
+- 부동산 실거래가 데이터를 이용하여 전년도 대비 금액과 상승률을 계산
+- 실시간성 데이터가 아니기 때문에 배치로 데이터를 미리 생성하여 별도의 DB Table 구성
+  - 배치주기 설정 필요(부동산 실거래가 API의 데이터 업데이트 주기에 따름)
+
 ```
 CREATE TABLE soaring_apartment_price (
 id int(11) NOT NULL COMMENT '가격정보 ID',
